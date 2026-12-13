@@ -1,0 +1,13 @@
+{
+  "experiment_id": "tight_breakout_atr_090_pilot_v1",
+  "preregistration": "docs/prereg/2026-08-01-tight-breakout-setup-lab.md",
+  "setup_id": "tight_breakout",
+  "parameters": {
+    "atr_contraction_ratio": 0.9
+  },
+  "train_end": "2022-06-30",
+  "oos_start": "2023-01-01",
+  "purge_calendar_days": 200,
+  "rs_match_tolerance": 5.0,
+  "horizons": ["3m", "6m"]
+}

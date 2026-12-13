@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stock-scout"
+version = "0.1.0"
+description = "US Stock Scout Agent — modular daily screener for technical breakout setups"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = { text = "MIT" }
+authors = [{ name = "Garrincha077" }]
+
+dependencies = [
+  "pandas>=2.2.3,<3.0",
+  "numpy>=2.0,<3.0",
+  "pyarrow>=18.0,<25.0",
+  "duckdb>=1.1,<2.0",
+  "pydantic>=2.9,<3.0",
+  "pydantic-settings>=2.5,<3.0",
+  "pyyaml>=6.0,<7.0",
+  "python-dotenv==1.0.1",
+  "requests>=2.32,<3.0",
+  "httpx>=0.27,<0.28",
+  "click>=8.1,<8.2",
+  "tenacity>=9.0,<10.0",
+  "rich>=13.9,<14.0",
+  "typer>=0.13,<0.14",
+  "structlog>=24.4,<25.0",
+  "pandas_market_calendars>=4.4,<5.0",
+  "yfinance>=0.2.66,<0.3",
+  "ib_async>=1.0,<2.0",
+  "alpaca-py>=0.33,<0.34",
+  "tiingo>=0.16,<0.17",
+  "anthropic>=0.40,<1.0",
+  "openai>=1.55,<2.0",
+  "curl_cffi>=0.7,<1.0",
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32,<1.0",
+  "mcp>=1.28,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9.0",
+  "pytest-mock>=3.14,<4.0",
+  "pytest-cov>=6.0,<7.0",
+  "ruff>=0.7,<1.0",
+  "mypy>=1.13,<2.0",
+  "freezegun>=1.5,<2.0",
+  "hypothesis>=6.100,<7.0",
+]
+
+[project.scripts]
+scout = "stock_scout.cli:app"
+stockscout-mcp = "stock_scout.mcp.server:main"
+stockscout-cloud-publish = "stock_scout.mcp.cloud_publish:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stock_scout = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict_optional = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = [
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "integration: marks integration tests requiring network/external services",
+]

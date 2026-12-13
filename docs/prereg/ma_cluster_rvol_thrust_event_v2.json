@@ -1,0 +1,30 @@
+{
+  "experiment_id": "ma_cluster_rvol_thrust_event_v2",
+  "preregistration": "docs/prereg/2026-08-08-ma-cluster-rvol-thrust-event-v2.md",
+  "start": "2016-01-01",
+  "train_end": "2022-06-30",
+  "oos_start": "2023-01-01",
+  "end": "2025-12-31",
+  "pilot_ticker_file": "config/liquid_backtest_tickers.txt",
+  "pilot_sample_size": 100,
+  "pilot_sample_seed": 17,
+  "issuer_cooldown_sessions": 63,
+  "horizons": {"3m": 63, "6m": 126},
+  "base_slippage_bps_per_side": 10,
+  "stress_slippage_bps_per_side": 25,
+  "min_risk_pct": 1.0,
+  "max_risk_pct": 25.0,
+  "trade_ready_max_risk_pct": 10.0,
+  "rs_match_tolerance": 5.0,
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 1708,
+  "acceptance": {
+    "min_complete_pairs_each_horizon": 100,
+    "min_distinct_dates": 12,
+    "min_distinct_issuers": 50,
+    "min_control_match_coverage": 0.8,
+    "min_paired_path_coverage": 0.9,
+    "max_single_date_share": 0.25,
+    "max_single_issuer_share": 0.1
+  }
+}

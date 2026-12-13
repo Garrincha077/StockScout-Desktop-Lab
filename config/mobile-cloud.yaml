@@ -1,0 +1,333 @@
+twelvedata:
+  enabled: true
+  max_requests_per_minute: 8
+  request_timeout_seconds: 20.0
+universe:
+  include_nyse: true
+  include_nasdaq: true
+  include_amex: true
+  include_adr: true
+  exclude_etf: true
+  exclude_otc: true
+  exclude_warrants: true
+  exclude_units: true
+  exclude_preferred: true
+  exclude_rights: true
+  exclude_test_issues: true
+  manual_overrides_file: config/universe_overrides.yaml
+prefilter:
+  min_price: 5.0
+  accumulation_min_price: 3.0
+  accumulation_min_avg_dollar_volume_50d: 15000000.0
+  min_avg_volume_50d: 300000
+  min_avg_dollar_volume_50d: 5000000.0
+  min_history_days: 252
+  max_data_lag_days: 10
+  trend_gate: soft
+  require_close_above_sma50: true
+  require_close_above_sma150: true
+  require_close_above_sma200: true
+  max_distance_to_52w_high_pct: 30.0
+  min_rs_vs_spy_3m: 0.0
+  negative_cache_recheck_after_days: 7
+setups:
+  glb:
+    enabled: true
+    min_months_without_new_high: 3
+    max_distance_below_glb_pct: 3.0
+    min_volume_ratio_for_breakout: 1.5
+    require_above_sma50: true
+    require_above_sma200: true
+    min_resistance_touches: 2
+    resistance_tolerance_pct: 1.0
+    require_narrowing_contractions: false
+  minervini:
+    enabled: true
+    require_150_over_200: true
+    sma200_rising_lookback_days: 20
+    min_pct_above_52w_low: 30.0
+    max_pct_below_52w_high: 25.0
+    min_rs_vs_spy_6m: 0.0
+    min_rs_rating: 70.0
+    vcp_contraction_ratio_threshold: 0.67
+  tight_breakout:
+    enabled: true
+    tight_range_days_min: 5
+    tight_range_days_max: 15
+    atr_contraction_ratio: 0.85
+    volume_dryup_ratio: 0.8
+    max_distance_below_pivot_pct: 5.0
+  weinstein:
+    enabled: true
+    weekly_sma_period: 30
+    sma_rising_lookback_weeks: 4
+    max_extension_from_30w_sma_pct: 30.0
+    transition_max_weeks: 6
+    transition_min_vol_ratio: 1.3
+  high_rs:
+    enabled: true
+    max_distance_to_52w_high_pct: 10.0
+    min_rs_percentile: 70.0
+    max_extension_above_sma50_pct: 25.0
+  ema_cross:
+    enabled: true
+    fresh_within_bars: 5
+    weekly_fresh_within_bars: 2
+    require_above_sma50: true
+    require_positive_rs_3m: true
+    min_rs_3m_for_actionable: 5.0
+  guppy:
+    enabled: true
+    fresh_rwb_cross_bars: 10
+    tight_spread_pct: 2.5
+    max_short_group_width_pct: 3.5
+    max_long_group_width_pct: 4.0
+    min_rlc: 4
+    max_extension_above_long_group_pct: 18.0
+    require_positive_rs_3m: false
+  rwb_squeeze_thrust:
+    enabled: true
+    tight_band_width_pct: 12.0
+    max_short_group_width_pct: 6.0
+    max_long_group_width_pct: 7.0
+    max_abs_rwb_spread_pct_for_squeeze: 5.0
+    min_thrust_rel_volume: 1.5
+    min_close_location: 0.55
+    flat_30w_slope_min_pct: -0.75
+    max_extension_above_band_pct: 35.0
+    prior_attempt_lookback_weeks: 52
+  ema_stack_launch:
+    enabled: true
+    recent_coil_lookback_weeks: 16
+    max_stack_width_pct: 22.0
+    max_short_group_width_pct: 8.0
+    max_long_group_width_pct: 18.0
+    ideal_long_group_width_pct: 7.0
+    min_thrust_rel_volume: 1.5
+    strong_thrust_rel_volume: 2.0
+    min_close_location: 0.55
+    flat_30w_slope_min_pct: -1.5
+    max_extension_above_stack_pct: 65.0
+    min_watch_score: 38.0
+    min_thrust_score: 45.0
+    max_promote_stack_width_pct: 3.62
+    min_promote_pressure_score: 53.3
+    min_promote_30w_slope_pct: 2.92
+  ma_cluster_volume_breakout:
+    enabled: true
+    very_tight_cluster_width_pct: 6.0
+    tight_cluster_width_pct: 8.0
+    max_watch_cluster_width_pct: 12.0
+    min_mas_crossed: 4
+    breakout_buffer_pct: 0.25
+    prior_close_tolerance_pct: 0.75
+    min_breakout_rel_volume: 1.5
+    strong_breakout_rel_volume: 2.0
+    min_watch_rel_volume: 1.2
+    min_close_location: 0.65
+    min_watch_close_location: 0.5
+    max_breakout_age_bars: 3
+    near_cluster_top_pct: 2.0
+    max_extension_above_cluster_pct: 7.0
+    sma200_slope_lookback_days: 20
+    min_sma200_slope_pct: -1.0
+    weekly_30w_slope_lookback_weeks: 5
+    min_weekly_30w_slope_pct: -0.75
+    weekly_structure_lookback_weeks: 20
+    weekly_base_lookback_weeks: 8
+    weekly_pivot_left_weeks: 2
+    weekly_pivot_right_weeks: 1
+    weekly_min_support_gap_pct: 1.5
+    weekly_stop_buffer_pct: 0.5
+    weekly_stop_atr_fraction: 0.15
+    max_actionable_stop_distance_pct: 8.0
+    max_watch_stop_distance_pct: 12.0
+    min_trigger_score: 35.0
+  accumulation:
+    enabled: true
+    min_base_length_bars: 45
+    max_base_depth_pct: 45.0
+    min_support_volume_events: 2
+    min_up_down_vol_ratio: 1.15
+    min_volume_dryup_score: 35.0
+    max_sma_compression_pct: 8.0
+    max_distance_below_pivot_pct: 12.0
+    breakout_volume_ratio: 1.4
+    high_quality_score: 70.0
+  long_base_launch:
+    enabled: true
+    min_weekly_base_bars: 20
+    high_quality_weekly_base_bars: 40
+    max_weekly_base_depth_pct: 60.0
+    secular_monthly_min_bars: 12
+    secular_max_base_depth_pct: 85.0
+    demand_volume_mult: 1.5
+    low_volume_pullback_mult: 0.85
+    dryup_volume_mult: 0.75
+    launch_volume_mult: 1.3
+    min_demand_spikes: 2
+    min_low_volume_pullbacks: 2
+    min_demand_supply_ratio: 1.05
+    max_distance_below_pivot_pct: 15.0
+    max_extension_above_pivot_pct: 35.0
+    max_extension_above_long_group_pct: 30.0
+    high_quality_score: 70.0
+  crash_base_stage1:
+    enabled: true
+    lookback_weeks: 260
+    min_weekly_history_weeks: 80
+    min_drawdown_pct: 60.0
+    high_quality_drawdown_pct: 75.0
+    min_base_age_weeks: 52
+    high_quality_base_weeks: 104
+    very_long_base_weeks: 156
+    ma_slope_lookback_weeks: 5
+    min_30w_slope_pct: -1.5
+    max_below_30w_reclaim_pct: 15.0
+    recovery_lookback_weeks: 10
+    min_recovery_price_slope_pct: 3.0
+    min_range_position: 0.25
+    weekly_rvol_window: 30
+    daily_rvol_window: 50
+    high_rvol_accumulation_mult: 1.5
+    daily_headsup_rvol: 1.5
+    min_close_location: 0.55
+    low_pullback_rvol: 0.85
+    low_pullback_max_weeks: 6
+    max_distance_below_resistance_pct: 10.0
+    resistance_tolerance_pct: 3.0
+    resistance_break_buffer_pct: 1.0
+    resistance_exclude_recent_weeks: 4
+    min_attempt_gap_weeks: 4
+    max_attempt_bonus_count: 5
+    trendline_touch_tolerance_pct: 3.0
+    trendline_break_buffer_pct: 1.0
+    trendline_breakout_rvol: 1.5
+    trendline_min_anchor_separation_weeks: 12
+    trendline_min_anchor_drop_pct: 2.0
+    min_watch_score: 45.0
+scoring:
+  weights:
+    liquidity: 0.09
+    trend: 0.09
+    relative_strength: 0.1
+    setup_quality: 0.24
+    tightness: 0.39
+    volume_confirmation: 0.09
+  top_n_for_report: 20
+  top_n_for_ai: 60
+  rs_rating_min_universe: 30
+stage_analysis:
+  min_context_years_for_long_horizon: 2.0
+  weekly_sma_period: 30
+  slope_lookback_weeks: 5
+  flat_slope_threshold_pct: 1.0
+  flat_near_band_pct: 10.0
+  topping_max_slope_mult: 2.0
+  mansfield_lookback_weeks: 52
+  volume_avg_weeks: 30
+  breakout_volume_mult: 2.0
+  dryup_volume_mult: 0.85
+  breakout_volume_lookback_weeks: 5
+  resistance_lookback_weeks: 35
+  resistance_exclude_recent_weeks: 5
+  range_short_lookback_weeks: 26
+  range_normal_lookback_weeks: 52
+  range_long_lookback_weeks: 104
+  range_secular_lookback_weeks: 156
+  range_min_age_weeks: 20
+  range_max_depth_pct: 80.0
+  support_resistance_tolerance_pct: 4.0
+  range_break_buffer_pct: 1.0
+  min_support_touches: 2
+  min_resistance_touches: 2
+  min_whipsaw_count_for_range: 2
+  extended_up_from_30w_pct: 30.0
+  extended_down_from_30w_pct: 30.0
+  recovery_lookback_weeks: 10
+  stage1_recovery_max_below_sma_pct: 15.0
+  stage1_recovery_min_price_slope_pct: 3.0
+  stage1_recovery_min_range_pos: 0.35
+trading:
+  enable_paper_trading: false
+  enable_live_trading: false
+  require_manual_approval: true
+  max_position_size_pct: 5.0
+  max_risk_per_trade_pct: 1.0
+  max_daily_new_positions: 3
+  max_total_exposure_pct: 60.0
+ipo:
+  enabled: true
+  seed_file: data/ipo_seed.json
+  resolve_per_scan: 25
+  min_year: 2019
+macro:
+  enabled: true
+  telegram_weekly: true
+  telegram_monthly: true
+providers:
+  primary_data_provider: yfinance
+  secondary_validation_provider: null
+  broker_provider: null
+  fallback_provider: stooq
+  tertiary_fallback_provider: null
+  sector_provider: null
+  deep_history_provider: stooq
+ibkr:
+  enabled: false
+alpaca:
+  enabled: false
+tiingo:
+  enabled: false
+fmp:
+  enabled: false
+  sector_enrich_from_profiles: false
+  sector_enrich_max_new_per_run: 0
+yfinance:
+  enabled: true
+  max_workers: 4
+  batch_size: 20
+  requests_per_second: 1.5
+  retry_attempts: 2
+  request_timeout_seconds: 30
+  bulk_threads: 2
+cache:
+  base_dir: data/cache
+  daily_history_years: 10
+  weekly_history_years: 10
+  max_staleness_days: 14
+marketdata:
+  enabled: true
+  base_dir: data/market
+  duckdb_file: market.duckdb
+  scan_local_first: true
+  scan_provider_fallback: true
+  chart_provider_backfill: false
+  price_basis: split_only
+  refresh_mode: network
+fetch:
+  health_precheck: true
+  per_ticker_timeout_seconds: 90
+ai_ranker:
+  enabled: false
+  provider: none
+  fallback_chain: []
+validation:
+  enabled: false
+reports:
+  output_dir: reports
+  output_json: true
+  output_csv: false
+  output_markdown: true
+  send_email: false
+  send_telegram: false
+alerts:
+  enabled: false
+  telegram: false
+automation:
+  enabled: false
+  run_ai: false
+  power_action: None
+logging:
+  level: INFO
+  log_file: logs/mobile-scan.log

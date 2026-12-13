@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Stock Scout — premium dark design system (Faza K)
+   Token names from earlier phases are preserved for backward compatibility
+   and re-pointed at the new elevation scale.
+   ========================================================================= */
+:root {
+  /* Base canvas + elevation scale */
+  --bg: #07080c;
+  --surface-0: #0c0e14;
+  --surface-1: #13151d;
+  --surface-2: #1b1d27;
+  --surface-3: #242734;
+  /* Legacy aliases */
+  --bg-elev: var(--surface-1);
+  --bg-elev-2: var(--surface-2);
+
+  /* Borders / hairlines */
+  --border: #23252f;
+  --border-strong: #343847;
+  --border-subtle: #1a1c24;
+
+  /* Text */
+  --fg: #edeef2;
+  --fg-muted: #9aa0ad;
+  --fg-faint: #616776;
+
+  /* Accent (blue family) */
+  --accent: #4f8cff;
+  --accent-strong: #7aa7ff;
+  --accent-bg: rgba(79, 140, 255, 0.12);
+  --ring: rgba(79, 140, 255, 0.55);
+
+  /* Semantic */
+  --green: #1fb87a;
+  --green-strong: #34d894;
+  --green-bg: #0f3325;
+  --yellow: #e0a31a;
+  --yellow-bg: #362a0c;
+  --red: #f0616d;
+  --red-bg: #3a1620;
+  --blue-bg: #122844;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Shadows (tuned for dark) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 0 1px var(--accent-bg), 0 8px 30px rgba(79, 140, 255, 0.12);
+
+  /* Layout */
+  --sidebar-w: 232px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --scout-viewport-h: 100vh;
+  --preview-banner-h: 48px;
+}
+
+@supports (height: 100dvh) {
+  :root { --scout-viewport-h: 100dvh; }
+}
+
+@media (max-width: 767px) {
+  button { min-width: 44px; min-height: 44px; }
+  button[aria-label="Open menu"], button[aria-label="Close menu"] { min-width: 44px; min-height: 44px; }
+  aside nav a { min-height: 44px; }
+  input, select, textarea { font-size: 16px !important; }
+  .scout-table th, .scout-table td { padding: 8px 10px; }
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
+  --color-red: var(--red);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv02" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: white; }
+
+/* Focus ring — consistent across interactive elements */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+  border-radius: var(--radius-sm);
+}
+
+.font-mono { font-family: var(--font-mono); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* =========================================================================
+   Data table (TanStack-driven). Markup-agnostic, class-based.
+   ========================================================================= */
+.scout-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.scout-table th, .scout-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.scout-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: color-mix(in oklab, var(--surface-1) 92%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--fg-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  user-select: none;
+  border-bottom: 1px solid var(--border);
+}
+.scout-table thead th.sortable { cursor: pointer; }
+.scout-table thead th.sortable:hover { color: var(--fg); }
+.scout-table tbody tr {
+  transition: background 0.12s ease;
+}
+.scout-table tbody tr:hover {
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.scout-table tbody tr[data-selected="true"] {
+  background: var(--accent-bg);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+/* Best-candidate emphasis (top-ranked / actionable) */
+.scout-table tbody tr.row-best { box-shadow: inset 3px 0 0 var(--green); }
+.scout-table tbody tr.row-best:hover { box-shadow: inset 3px 0 0 var(--green-strong); }
+.scout-table tbody tr.row-new { box-shadow: inset 3px 0 0 var(--yellow); }
+.scout-table tbody tr.row-promoted { box-shadow: inset 3px 0 0 var(--green); }
+.scout-table tbody tr.row-demoted { box-shadow: inset 3px 0 0 var(--red); }
+
+/* Sticky first column (pinned ticker) */
+.scout-table .pin-left {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface-0);
+}
+.scout-table tbody tr:hover .pin-left { background: var(--surface-2); }
+.scout-table thead th.pin-left { z-index: 3; background: var(--surface-1); }
+
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.scout-table td.num, .scout-table th.num { text-align: right; }
+
+/* Scrollbars */
+.scrollbar-thin::-webkit-scrollbar { width: 9px; height: 9px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: var(--fg-faint); }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+
+/* =========================================================================
+   Form atoms (kept for Settings + inputs)
+   ========================================================================= */
+.input, .select {
+  width: 100%;
+  background: var(--surface-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 11px;
+  font-size: 13px;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus, .select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.input::placeholder { color: var(--fg-faint); }
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, opacity 0.15s, transform 0.05s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-strong); }
+.btn-primary:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary {
+  background: var(--surface-1);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s, opacity 0.15s, transform 0.05s;
+  cursor: pointer;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+.btn-secondary:active:not(:disabled) { transform: translateY(1px); }
+.btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* =========================================================================
+   Motion — small, tasteful, reduced-motion aware
+   ========================================================================= */
+@keyframes scout-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scout-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes scout-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes scout-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+.animate-fade-in { animation: scout-fade-in 0.2s ease both; }
+.animate-rise { animation: scout-rise 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pulse-dot { animation: scout-pulse 1.8s ease-in-out infinite; }
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-1) 25%,
+    var(--surface-2) 37%,
+    var(--surface-1) 63%
+  );
+  background-size: 200% 100%;
+  animation: scout-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* These overrides follow the shared table rules so phone density actually wins. */
+@media (max-width: 767px) {
+  :root { --preview-banner-h: 44px; }
+  .scout-table th { padding: 6px 10px; }
+  .scout-table td { padding: 4px 10px; }
+  .scout-table td.pin-left > .flex { max-width: 8rem; flex-wrap: wrap; gap: 0 .25rem; }
+  button[aria-label$=" watchlist"] { min-width: 44px; min-height: 44px; }
+  .mobile-list-controls [role="tablist"] { max-width: 100%; flex-wrap: wrap; }
+  .mobile-list-controls > div { max-width: 100%; padding-left: 0; padding-right: 0; }
+}
