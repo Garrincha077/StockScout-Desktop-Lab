@@ -1,0 +1,13 @@
+{
+  "experiment_id": "ma_cluster_rvol_thrust_pilot_v1",
+  "preregistration": "docs/prereg/2026-08-08-ma-cluster-rvol-thrust-pilot.md",
+  "setup_id": "ma_cluster_rvol_thrust",
+  "parameters": {
+    "max_tier": 3
+  },
+  "train_end": "2022-06-30",
+  "oos_start": "2023-01-01",
+  "purge_calendar_days": 200,
+  "rs_match_tolerance": 5.0,
+  "horizons": ["3m", "6m"]
+}

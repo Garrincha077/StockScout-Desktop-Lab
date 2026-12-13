@@ -1,0 +1,21 @@
+{
+  "experiment_id": "ma_cluster_stop_oracle_v1",
+  "preregistration": "docs/prereg/2026-08-08-ma-cluster-stop-oracle-v1.md",
+  "input_result": "reports_benchmark/ma_cluster_rvol_thrust_event_v2/result.json",
+  "input_sha256": "298d02494aac589cc3f2869e2336521c1dad1839635962f0283db70e617647ac",
+  "horizons": {"3m": 63, "6m": 126},
+  "base_slippage_bps_per_side": 10,
+  "stress_slippage_bps_per_side": 25,
+  "min_risk_pct": 1.0,
+  "max_risk_pct": 25.0,
+  "min_baseline_path_coverage": 0.9,
+  "fixed_risk_start_pct": 1.0,
+  "fixed_risk_end_pct": 25.0,
+  "fixed_risk_step_pct": 0.5,
+  "atr_multiple_start": 0.5,
+  "atr_multiple_end": 5.0,
+  "atr_multiple_step": 0.25,
+  "bundle_buffer_pcts": [0.0, 0.5, 1.0, 2.0, 3.0, 5.0],
+  "structural_atr_buffers": [0.0, 0.1, 0.25, 0.5],
+  "trailing_low_windows": [3, 5, 10, 20, 40, 63]
+}

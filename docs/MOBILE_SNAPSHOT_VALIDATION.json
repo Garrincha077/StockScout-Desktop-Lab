@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "stockscout-desktop-mobile/v1",
+  "sourceCommit": "00a2d65a62256e5bc12c4d8e1118399a96ef8c57",
+  "latestRun": "2026-08-31",
+  "marketDataDate": "2026-08-31",
+  "candidates": 2044,
+  "excluded": 24,
+  "stages": 2312,
+  "charts": 5871,
+  "dailyBars": 6246826,
+  "missingCharts": [],
+  "staleChartCount": 3553,
+  "shortHistoryCharts": 1953,
+  "compressedDataBytes": 139748654,
+  "candidateRowParity": "all rows equal to original API",
+  "focusParity": "original 200-row selection equal",
+  "detailParity": [
+    "PAG",
+    "SONY",
+    "MNRO",
+    "DHC",
+    "SPY",
+    "QQQ"
+  ],
+  "pointInTimeValidation": "all exported dates capped at scan session, sorted and unique; all positive sane OHLC",
+  "testsPassed": 6,
+  "sourcePartial": true,
+  "etfAsOf": "2026-07-23",
+  "comparisonRun": "2026-08-28",
+  "previousChartsAvailable": false,
+  "providersCalled": false,
+  "originalWrites": false
+}

@@ -1,0 +1,15 @@
+{
+  "description": "100 hand-picked US tickers for smoke testing the pipeline end-to-end. Mix of mega-cap leaders, mid-cap names, recent breakouts, and obvious filter-outs (low-priced, illiquid) so we can eyeball that prefilter and setup detection behave correctly.",
+  "tickers": [
+    "AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "TSLA", "AVGO", "ORCL", "ADBE",
+    "CRM", "AMD", "QCOM", "INTU", "NOW", "PANW", "SNPS", "CDNS", "MRVL", "MU",
+    "JPM", "BAC", "WFC", "GS", "MS", "C", "BLK", "SPGI", "AXP", "V",
+    "MA", "PYPL", "COIN", "SQ", "HOOD", "LLY", "UNH", "JNJ", "ABBV", "MRK",
+    "PFE", "TMO", "DHR", "ISRG", "VRTX", "REGN", "GILD", "AMGN", "NFLX", "DIS",
+    "CMCSA", "SBUX", "MCD", "NKE", "LULU", "ULTA", "HD", "LOW", "TGT", "WMT",
+    "COST", "TJX", "BKNG", "ABNB", "UBER", "LYFT", "RBLX", "DDOG", "SNOW", "CRWD",
+    "ZS", "NET", "OKTA", "TEAM", "MDB", "DOCN", "ANET", "CIEN", "ON", "TSM",
+    "ASML", "BABA", "PDD", "JD", "NIO", "LI", "XPEV", "PLTR", "DKNG", "MELI",
+    "SHOP", "FTNT", "WDAY", "ADSK", "VEEV", "ZM", "ROKU", "RIVN", "LCID", "F"
+  ]
+}

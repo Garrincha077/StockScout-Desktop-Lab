@@ -1,0 +1,10 @@
+{
+  "_comment": "Bootstrap IPO-year watchlists, compiled from public IPO lists (stockanalysis.com). Approximate; the app upgrades each ticker to its exact first-trade date via yfinance over subsequent scans (source 'seed' -> 'yfinance'). 2026 is left to live resolution.",
+  "2019": ["UBER", "LYFT", "CRWD", "DDOG", "ZM", "NET", "PINS", "BYND", "CHWY", "WORK", "FVRR", "FSLY", "SWAV", "TW", "PLMR", "PSN", "TMDX", "TPTX", "FUTU", "LEVI", "TIGR", "SILK", "PD", "JMIA", "NGM", "TUFN", "DTIL", "GNFT", "AVTR", "BCYC", "GOTU", "RVLV", "IDYA", "CHNG", "MORF", "BBIO", "REAL", "KRTX"],
+  "2020": ["ABNB", "DASH", "SNOW", "PLTR", "UPST", "ROOT", "FROG", "STEP", "LMND", "BEAM", "AZEK", "RPRX", "FOUR", "RNA", "PCVX", "CALT", "KYMR", "INBX", "HRMY", "OSH", "IBEX", "ALGM", "TARS", "PRAX", "ASO", "GFL", "PPD"],
+  "2021": ["RIVN", "HOOD", "NUVL", "COOK", "DUOL", "COCO", "XMTR", "YOU", "BRZE", "WRBY", "TOST", "FRSH", "BROS", "DICE", "ONON", "GTLB", "INFA", "GFS", "CNM", "PWSC", "RYAN", "INST", "BASE", "KLTR", "LAW", "PYCR", "VTEX", "BLND", "PECO", "RGC", "STVN", "ERAS", "BRDG", "INTS", "LZ", "S", "IAS", "INTA", "CVRX", "WAVE", "EVCM", "DNUT", "CURV", "AIP", "NYXH"],
+  "2022": ["TPG", "BLCO", "AMLX", "MDV", "CRDO", "ACLX", "CINC", "CRBG", "MBLY", "PRME", "ANTX", "PEPG", "HLVX", "BLTE", "SKYX", "ATAT", "VIGL", "NVCT", "DRCT", "OST", "XPON"],
+  "2023": ["ARM", "CAVA", "KVUE", "KGS", "CART", "APGE", "NXT", "ENLT", "SKWD", "GPCR", "MLYS", "HSAI", "HG", "ATMU", "ATS", "BIRK", "ODD", "KVYO", "BREA", "ASST"],
+  "2024": ["RDDT", "ALAB", "RBRK", "LOAR", "MRX", "ULS", "IBTA", "LINE", "WBTN", "TEM", "RAPP", "WAY", "ZK", "BOW", "VIK", "AS", "BTSG", "CGON", "CTRI", "PACS", "ANRO", "AHR", "TBBB", "KSPI", "SDHC", "TTAN", "INGM", "BKV", "ZEEKR", "TWFG", "NNE", "GRDN", "PC", "OS", "UMAC"],
+  "2025": ["CRWV", "KRMN", "MTSR", "SION", "BLLN", "HNGE", "FIGR", "LBRX", "MPLT", "AMBQ", "MIAX", "NUTR", "MAZE", "CRCL", "VOYG", "ASIC", "SFD", "VG", "AARD", "SAIL", "INR", "COLA"]
+}

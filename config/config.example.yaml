@@ -1,0 +1,270 @@
+# US Stock Scout Agent — example config
+# Copy to config.yaml and edit values.
+
+providers:
+  primary_data_provider: yfinance         # yfinance | tiingo | fmp | ibkr | alpaca | csv
+  secondary_validation_provider: alpaca   # cross-check top candidates; null to disable
+  broker_provider: ibkr                   # used for execution / account info (Phase 2)
+  fallback_provider: csv                  # if primary fails for a ticker
+  sector_provider: fmp                    # null to skip sector data
+  deep_history_provider: stooq            # keyless deep-history backfill (last fallback); null to disable
+
+ibkr:
+  enabled: true
+  host: 127.0.0.1
+  port: 7497              # 7497 TWS paper, 7496 TWS live, 4002 IB Gateway paper, 4001 IB Gateway live
+  client_id: 17
+  use_ib_gateway: false
+  market_data_type: delayed   # live | delayed | frozen | delayed_frozen
+  max_requests_per_minute: 50
+
+alpaca:
+  enabled: true
+  base_url: https://paper-api.alpaca.markets
+  data_feed: iex          # iex | sip
+  paper_trading: true
+
+tiingo:
+  enabled: false
+
+fmp:
+  enabled: true
+  retry_attempts: 3
+  retry_backoff_seconds: 2.0
+
+yfinance:
+  enabled: true
+  max_workers: 12         # threaded batch fetching
+  batch_size: 50
+  retry_attempts: 3
+  retry_backoff_seconds: 2.0
+  request_timeout_seconds: 30.0   # hard per-request network timeout (anti-hang)
+
+universe:
+  include_nyse: true
+  include_nasdaq: true
+  include_amex: true
+  include_adr: true
+  exclude_etf: true
+  exclude_otc: true
+  exclude_warrants: true
+  exclude_units: true
+  exclude_preferred: true
+  exclude_rights: true
+  exclude_test_issues: true
+  manual_overrides_file: config/universe_overrides.yaml
+
+cache:
+  base_dir: data/cache
+  daily_history_years: 5
+  weekly_history_years: 10  # deep weekly for Weinstein context (Stooq backfills free)
+  force_refresh_on_gap_pct: 30.0   # auto force-refresh ticker if a price gap > 30% appears without corp-action flag
+
+marketdata:
+  enabled: true
+  base_dir: data/market
+  duckdb_file: market.duckdb
+  scan_local_first: true
+  scan_provider_fallback: true
+  chart_provider_backfill: false
+
+fetch:
+  per_ticker_timeout_seconds: 90.0   # watchdog: skip a ticker that exceeds this budget
+  circuit_breaker_empty_pct: 0.8     # switch active primary if its empty-rate exceeds this...
+  circuit_breaker_min_samples: 50    # ...over at least this many tickers
+  health_precheck: true              # promote a healthy fallback if primary is down at start
+
+prefilter:
+  min_price: 5.0
+  accumulation_min_price: 3.0
+  accumulation_min_avg_dollar_volume_50d: 15000000
+  min_avg_volume_50d: 300000
+  min_avg_dollar_volume_50d: 5000000
+  min_history_days: 250
+  max_data_lag_days: 10           # drop tickers whose newest bar is >10 calendar days stale
+  trend_gate: soft                # soft: trend conds are non-fatal flags (catch early setups); hard: legacy exclude
+  require_close_above_sma50: true
+  require_close_above_sma150: true
+  require_close_above_sma200: true
+  max_distance_to_52w_high_pct: 30.0
+  min_rs_vs_spy_3m: 0.0
+  # Days an excluded ticker stays in the negative-cache before being rechecked.
+  negative_cache_recheck_after_days: 7
+
+setups:
+  glb:
+    enabled: true
+    min_months_without_new_high: 3
+    max_distance_below_glb_pct: 3.0
+    min_volume_ratio_for_breakout: 1.5
+    require_above_sma50: true
+    require_above_sma200: true
+    # VCP-narrowing is not canonical for Wish GLB; off by default.
+    require_narrowing_contractions: false
+
+  minervini:
+    enabled: true
+    require_150_over_200: true
+    sma200_rising_lookback_days: 20
+    min_pct_above_52w_low: 30.0
+    max_pct_below_52w_high: 25.0
+    min_rs_vs_spy_6m: 0.0
+    # Trend Template criterion #8: RS Rating (universe percentile) >= 70.
+    min_rs_rating: 70.0
+
+  tight_breakout:
+    enabled: true
+    tight_range_days_min: 5
+    tight_range_days_max: 15
+    atr_contraction_ratio: 1.0      # ATR10 < ATR50 means ratio ATR10/ATR50 < 1.0
+    volume_dryup_ratio: 0.8         # recent vol < 0.8 * avg vol
+    max_distance_below_pivot_pct: 5.0
+
+  weinstein:
+    enabled: true
+    weekly_sma_period: 30
+    sma_rising_lookback_weeks: 4
+    max_extension_from_30w_sma_pct: 30.0
+    transition_max_weeks: 6
+    transition_min_vol_ratio: 1.3
+
+  high_rs:
+    enabled: true
+    max_distance_to_52w_high_pct: 10.0
+    min_rs_percentile: 70
+
+  ema_cross:
+    enabled: true
+    fresh_within_bars: 5
+    weekly_fresh_within_bars: 2
+    require_above_sma50: true
+    require_positive_rs_3m: true
+    min_rs_3m_for_actionable: 5.0
+
+  guppy:
+    enabled: true
+    fresh_rwb_cross_bars: 10
+    tight_spread_pct: 2.5
+    max_short_group_width_pct: 3.5
+    max_long_group_width_pct: 4.0
+    min_rlc: 4
+    max_extension_above_long_group_pct: 18.0
+    require_positive_rs_3m: false
+
+  accumulation:
+    enabled: true
+    min_base_length_bars: 45
+    max_base_depth_pct: 45.0
+    min_support_volume_events: 2
+    min_up_down_vol_ratio: 1.15
+    min_volume_dryup_score: 35.0
+    max_sma_compression_pct: 8.0
+    max_distance_below_pivot_pct: 12.0
+    breakout_volume_ratio: 1.4
+    high_quality_score: 70.0
+
+  crash_base_stage1:
+    enabled: true
+    lookback_weeks: 260
+    min_weekly_history_weeks: 80
+    min_drawdown_pct: 60.0
+    high_quality_drawdown_pct: 75.0
+    min_base_age_weeks: 52
+    high_quality_base_weeks: 104
+    very_long_base_weeks: 156
+    min_30w_slope_pct: -1.5
+    max_below_30w_reclaim_pct: 15.0
+    high_rvol_accumulation_mult: 1.5
+    daily_headsup_rvol: 1.5
+    low_pullback_rvol: 0.85
+    trendline_breakout_rvol: 1.5
+    min_watch_score: 45.0
+
+scoring:
+  weights:
+    liquidity: 0.10
+    trend: 0.25
+    relative_strength: 0.20
+    setup_quality: 0.25
+    tightness: 0.10
+    volume_confirmation: 0.10
+  top_n_for_report: 20
+  top_n_for_ai: 60
+
+stage_analysis:
+  weekly_sma_period: 30
+  slope_lookback_weeks: 5
+  flat_slope_threshold_pct: 1.0
+  flat_near_band_pct: 10.0
+  mansfield_lookback_weeks: 52
+  extended_up_from_30w_pct: 30.0
+  extended_down_from_30w_pct: 30.0
+
+ai_ranker:
+  enabled: true
+  provider: groq                # claude | openai | mistral | groq | ollama | none
+  model: meta-llama/llama-4-scout-17b-16e-instruct
+  # Suggested models per provider (cost/quality trade-off):
+  #   claude  → claude-haiku-4-5-20251001 (default, $0.05/run)
+  #             claude-sonnet-4-6        ($0.40/run, more nuance)
+  #   openai  → gpt-4o-mini, gpt-4o
+  #   mistral → mistral-small-latest (FREE, 32K context)
+  #             open-mistral-7b      (FREE)
+  #   groq    → llama-3.3-70b-versatile (FREE, 128K context, ~500 tok/s)
+  #             llama-3.1-8b-instant (FREE, very fast)
+  #   ollama  → llama3.1:8b, qwen2.5:14b, etc. — must be `ollama pull`-ed first
+  temperature: 0.2
+  max_retries: 1
+  max_output_tokens: 3500
+  max_candidates: 8
+  compact_input: true
+  include_raw_features: false
+  groq_timeout_seconds: 45.0
+  mistral_timeout_seconds: 60.0
+  fallback_to_deterministic: true
+  # Only used when provider=ollama. Default Ollama serve port.
+  ollama_base_url: http://localhost:11434/v1
+  fallback_chain:
+    - provider: groq
+      model: llama-3.3-70b-versatile
+    - provider: mistral
+      model: mistral-small-latest
+
+validation:
+  enabled: true
+  top_n_to_validate: 30
+  close_tolerance_pct: 1.0
+  volume_tolerance_pct: 10.0
+
+trading:
+  enable_paper_trading: false
+  enable_live_trading: false
+  require_manual_approval: true
+  max_position_size_pct: 5.0
+  max_risk_per_trade_pct: 1.0
+  max_daily_new_positions: 3
+  max_total_exposure_pct: 60.0
+
+reports:
+  output_dir: reports
+  output_markdown: true
+  output_csv: true
+  output_json: true
+  send_email: false
+  send_telegram: false
+
+automation:
+  enabled: false
+  schedule_time: "22:30"
+  weekdays_only: true
+  run_ai: true
+  ai_provider: groq
+  ai_top_n: 8
+  telegram_top_focus: 8
+  telegram_top_launch: 4
+  telegram_top_accumulation: 4
+  power_action: Hibernate
+
+logging:
+  level: INFO
+  log_file: logs/scout.log
